@@ -4,7 +4,7 @@ Generate square cover art per episode (or one channel image) with any text-to-im
 
 ## Provider
 
-Any text-to-image API works — OpenAI Images, Stability, Venice, a marketplace API, or a local model. The skill doesn't depend on a specific one; wire in whichever you have a key for.
+Any text-to-image API works: OpenAI Images, Stability, Venice, a marketplace API, or a local model. The skill doesn't depend on a specific one; wire in whichever you have a key for.
 
 ## Prompt Recipe
 
@@ -15,7 +15,7 @@ isometric>. Single strong focal point, high contrast, readable as a small
 thumbnail. Absolutely no text, no words, no letters, no numbers.
 ```
 
-**"No text" is a hard rule** — AI-generated lettering is garbled and instantly discredits the episode. If you want a title on the art, overlay it yourself afterwards (PIL/ImageMagick), don't ask the image model.
+**"No text" is a hard rule**: AI-generated lettering is garbled and instantly discredits the episode. If you want a title on the art, overlay it yourself afterwards (PIL/ImageMagick); don't ask the image model.
 
 ## Processing Rules (the traps)
 
@@ -27,7 +27,7 @@ thumbnail. Absolutely no text, no words, no letters, no numbers.
   img = Image.open(io.BytesIO(image_bytes))     # whatever the API returned
   ```
 
-- **Crop to square yourself.** Many APIs ignore size parameters and return landscape. Podcast artwork must be square — 1400×1400 minimum, 3000×3000 recommended:
+- **Crop to square yourself.** Many APIs ignore size parameters and return landscape. Podcast artwork must be square (1400×1400 minimum, 3000×3000 recommended):
 
   ```python
   w, h = img.size
@@ -36,7 +36,7 @@ thumbnail. Absolutely no text, no words, no letters, no numbers.
   img.save("artwork.png")
   ```
 
-- **Embed during the re-encode** the skill already does in Phase 6 (the NotebookLM download needs re-encoding anyway — one ffmpeg pass does both):
+- **Embed during the re-encode** the skill already does in Phase 6 (the NotebookLM download needs re-encoding anyway; one ffmpeg pass does both):
 
   ```bash
   ffmpeg -y -i podcast-raw.mp3 -i artwork.png \
@@ -48,10 +48,10 @@ thumbnail. Absolutely no text, no words, no letters, no numbers.
     podcast.mp3
   ```
 
-- **If you also run the RSS add-on:** reference the artwork with item-level `<itunes:image>` tags. Podcast apps cache artwork **by URL** — replacing the image file behind the same URL rarely takes effect; use a new filename or a `?v=2` cache-buster when changing art.
+- **If you also run the RSS add-on:** reference the artwork with item-level `<itunes:image>` tags. Podcast apps cache artwork **by URL**: replacing the image file behind the same URL rarely takes effect; use a new filename or a `?v=2` cache-buster when changing art.
 
-- **Reuse channel art for same-series episodes.** Custom art per episode is only worth it when the topic differs visibly from the channel's theme — it saves API cost and avoids the caching mess above.
+- **Reuse channel art for same-series episodes.** Custom art per episode is only worth it when the topic differs visibly from the channel's theme; it saves API cost and avoids the caching mess above.
 
 ## Mechanical QA
 
-After generation, before embedding: confirm the saved file is a real PNG (`PIL.Image.open(...).format == "PNG"`), square, ≥1400px, and larger than ~50 KB (tiny files are usually a failed/blank generation). Then look at it — regenerate (max 2 attempts, vary the prompt) if it contains text, a garbled subject, or a focal point that dies at thumbnail size.
+After generation, before embedding: confirm the saved file is a real PNG (`PIL.Image.open(...).format == "PNG"`), square, ≥1400px, and larger than ~50 KB (tiny files are usually a failed/blank generation). Then look at it; regenerate (max 2 attempts, vary the prompt) if it contains text, a garbled subject, or a focal point that dies at thumbnail size.

@@ -4,7 +4,7 @@ Deliver generated episodes to your phone's podcast app instead of (or in additio
 
 ## Setup
 
-1. **Pick a server** reachable from your listening devices — a home server, NAS, VPS, or the machine running your agent. If devices are outside your LAN, a mesh VPN (Tailscale, WireGuard) is the simplest private option — podcast apps just need to fetch a URL.
+1. **Pick a server** reachable from your listening devices: a home server, NAS, VPS, or the machine running your agent. If devices are outside your LAN, a mesh VPN (Tailscale, WireGuard) is the simplest private option; podcast apps just need to fetch a URL.
 
 2. **Serve a directory.** Example with nginx in Docker:
 
@@ -34,7 +34,7 @@ Deliver generated episodes to your phone's podcast app instead of (or in additio
 
    ```xml
    <item>
-     <title>Episode Title — Topic Name</title>
+     <title>Episode Title: Topic Name</title>
      <description>2-3 sentences on scope. Covers: theme 1, theme 2, theme 3.</description>
      <link>http://YOUR-SERVER:8090/topic-slug.mp3</link>
      <enclosure url="http://YOUR-SERVER:8090/topic-slug.mp3" length="FILE_BYTES" type="audio/mpeg"/>
@@ -50,13 +50,13 @@ Deliver generated episodes to your phone's podcast app instead of (or in additio
 ## Hard-Won Pitfalls (each of these cost a debugging session)
 
 - **pubDate MUST be UTC (`+0000`).** Some podcast apps silently skip items with non-UTC timezone offsets. Generate with `date -u '+%a, %d %b %Y %H:%M:%S +0000'`.
-- **Never parse-then-serialize the feed with Python's `xml.etree.ElementTree`.** It rewrites `itunes:*` prefixes as `ns0:*` and drops unknown namespaces — apps then ignore duration/artwork and episodes vanish. Always rebuild the feed as a fresh string; even for a one-attribute fix, write the whole file.
-- **Newest episodes go FIRST** — most apps treat the first `<item>` as latest.
+- **Never parse-then-serialize the feed with Python's `xml.etree.ElementTree`.** It rewrites `itunes:*` prefixes as `ns0:*` and drops unknown namespaces; apps then ignore duration/artwork and episodes vanish. Always rebuild the feed as a fresh string; even for a one-attribute fix, write the whole file.
+- **Newest episodes go FIRST**: most apps treat the first `<item>` as latest.
 - **GUIDs must be unique per episode** (`topic-slug-YYYY-MM-DD` works). Reusing a GUID makes apps treat a new episode as already-seen.
-- **`enclosure length` is the file size in bytes** — get it with `stat --format='%s'` **on the server, after** copying. If you ever replace an MP3 with a new version, update the length too; it won't self-correct.
-- **MP3 permissions must be 644 before/after copying** — a 600 file lands unreadable and the server returns 403 while everything else looks fine.
-- **App caching is aggressive** — feeds are cached 15–60 min. Pull-to-refresh usually works; the nuclear option is removing and re-adding the feed URL. Verify server-side first: fetch the RSS URL in a browser on the same device — if the new episode is listed there, the problem is app cache, not your server.
-- **Item-level `<itunes:image>`** — include one per item (even if it's the channel art URL); some apps display episodes inconsistently without it.
+- **`enclosure length` is the file size in bytes**: get it with `stat --format='%s'` **on the server, after** copying. If you ever replace an MP3 with a new version, update the length too; it won't self-correct.
+- **MP3 permissions must be 644 before/after copying**: a 600 file lands unreadable and the server returns 403 while everything else looks fine.
+- **App caching is aggressive**: feeds are cached 15–60 min. Pull-to-refresh usually works; the nuclear option is removing and re-adding the feed URL. Verify server-side first: fetch the RSS URL in a browser on the same device; if the new episode is listed there, the problem is app cache, not your server.
+- **Item-level `<itunes:image>`**: include one per item (even if it's the channel art URL); some apps display episodes inconsistently without it.
 - **Serving check trio** when an episode won't appear: (1) files exist with right sizes on the server, (2) the served RSS matches the on-disk RSS (fetch and diff/hash), (3) `Content-Type` for the feed is `text/xml` or `application/xml` and returns `200`.
 
 ## Agent Integration

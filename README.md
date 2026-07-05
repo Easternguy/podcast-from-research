@@ -1,14 +1,14 @@
 # podcast-from-research
 
-**A Hermes agent skill that turns any topic into a private deep-dive podcast — researched, generated, and filed into your personal knowledge base.**
+**A Hermes agent skill that turns any topic into a private deep-dive podcast, researched, generated, and filed into your personal knowledge base.**
 
 Say *"create a podcast on quantum error correction"* and the agent:
 
-1. **Researches the topic from 20 angles** — using a coverage matrix that forces breadth (foundations, state of practice, failures & controversies, hidden adjacent angles, technical depth spikes, the frontier, and learning accelerators), a discovery pre-pass that mines existing syllabi/taxonomies so you get the sub-areas you didn't know to ask about, and an adversarial gap check before any research runs.
-2. **Builds a NotebookLM notebook** from the 20 research docs plus a generated *episode production brief* — a steering source that smuggles a full episode arc past NotebookLM's ~500-character customization limit.
+1. **Researches the topic from 20 angles**: using a coverage matrix that forces breadth (foundations, state of practice, failures & controversies, hidden adjacent angles, technical depth spikes, the frontier, and learning accelerators), a discovery pre-pass that mines existing syllabi/taxonomies so you get the sub-areas you didn't know to ask about, and an adversarial gap check before any research runs.
+2. **Builds a NotebookLM notebook** from the 20 research docs plus a generated *episode production brief*, a steering source that smuggles a full episode arc past NotebookLM's ~500-character customization limit.
 3. **Generates a steered Audio Overview** (`--format deep-dive --length long` + a five-lever instruction: length, audience, structure, coverage, style), with a duration quality gate and a one-retry policy.
-4. **Delivers a genuine MP3** (NotebookLM's downloads are secretly M4A — the skill re-encodes) plus a cross-source synthesis document as post-listen study notes.
-5. **Ingests everything into [GBrain](https://github.com/garrytan/gbrain)** — so weeks later you can ask your agent "what were the key frameworks in that episode about X?" and get grounded answers.
+4. **Delivers a genuine MP3** (NotebookLM's downloads are secretly M4A, the skill re-encodes) plus a cross-source synthesis document as post-listen study notes.
+5. **Ingests everything into [GBrain](https://github.com/garrytan/gbrain)**: so weeks later you can ask your agent "what were the key frameworks in that episode about X?" and get grounded answers.
 
 Built for learning: the episode teaches instead of summarizing, and the research outlives the audio.
 
@@ -23,7 +23,7 @@ Built for learning: the episode teaches instead of summarizing, and the research
 | ffmpeg | Duration checks + MP3 re-encode | your package manager |
 | Web search + page extraction | The research phase | whatever backend your Hermes agent is configured with |
 
-**The skill checks and installs its own dependencies on first run** — you only need to complete the browser login for NotebookLM and have one embedding API key in your environment for GBrain.
+**The skill checks and installs its own dependencies on first run**: you only need to complete the browser login for NotebookLM and have one embedding API key in your environment for GBrain.
 
 ## Install
 
@@ -51,14 +51,14 @@ podcast.mp3                # the episode (genuine MP3, ~20+ min)
 
 ## Optional add-ons
 
-- **[Self-hosted podcast RSS feed](docs/optional-rss-feed.md)** — serve episodes to your phone's podcast app from any small HTTP server (includes the full feed template and a list of hard-won RSS pitfalls: UTC pubDates, GUID rules, why you must never parse-and-rewrite the feed XML, and more).
-- **[Episode cover art](docs/optional-artwork.md)** — generate square cover art with any text-to-image API and embed it during the MP3 re-encode (includes the traps: APIs that return JPEG bytes with a PNG name, aggressive artwork caching in podcast apps, why "no text in the image" is a hard rule).
+- **[Self-hosted podcast RSS feed](docs/optional-rss-feed.md)**: serve episodes to your phone's podcast app from any small HTTP server (includes the full feed template and a list of hard-won RSS pitfalls: UTC pubDates, GUID rules, why you must never parse-and-rewrite the feed XML, and more).
+- **[Episode cover art](docs/optional-artwork.md)**: generate square cover art with any text-to-image API and embed it during the MP3 re-encode (includes the traps: APIs that return JPEG bytes with a PNG name, aggressive artwork caching in podcast apps, why "no text in the image" is a hard rule).
 
 ## Notes & limitations
 
-- notebooklm-py is an **unofficial** client — Google can change NotebookLM at any time. Install the latest version and update it (`pip install -U "notebooklm-py[browser]"`) if generation commands start failing.
+- notebooklm-py is an **unofficial** client: Google can change NotebookLM at any time. Install the latest version and update it (`pip install -U "notebooklm-py[browser]"`) if generation commands start failing.
 - Audio generation takes **12–20 minutes** for a 21-source notebook. The skill backgrounds the wait.
-- Episode length is steered, not guaranteed — the quality gate regenerates once if the output is under 15 minutes, then ships the longer of the two.
+- Episode length is steered, not guaranteed: the quality gate regenerates once if the output is under 15 minutes, then ships the longer of the two.
 - Research quality gates the podcast quality: the skill enforces a per-document template (named frameworks, hard numbers, concrete cases) because NotebookLM cannot invent specificity that isn't in the sources.
 
 ## Credits
